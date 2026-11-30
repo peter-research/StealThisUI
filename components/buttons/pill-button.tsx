@@ -1,30 +1,20 @@
 import React from 'react';
+import { cn } from '../../lib/cn';
 
-interface PillButtonProps {
+interface PillButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
-  href?: string;
-  variant?: 'primary' | 'secondary';
-  className?: string;
 }
 
-export const PillButton: React.FC<PillButtonProps> = ({
-  children,
-  href = '#',
-  variant = 'primary',
-  className = '',
-}) => {
-  const base =
-    'inline-flex items-center justify-center rounded-full border px-6 py-3 text-sm font-semibold shadow-sm transition-colors focus-visible:ring-4 focus-visible:outline-none';
-  const variants = {
-    primary:
-      'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 focus-visible:ring-indigo-200',
-    secondary:
-      'border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-slate-200',
-  };
-
+export function PillButton({ children, className, ...props }: PillButtonProps) {
   return (
-    <a href={href} className={`${base} ${variants[variant]} ${className}`}>
+    <button
+      className={cn(
+        'inline-flex items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-hidden',
+        className
+      )}
+      {...props}
+    >
       {children}
-    </a>
+    </button>
   );
-};
+}

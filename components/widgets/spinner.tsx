@@ -1,27 +1,17 @@
-"use client";
-
 import { cn } from "@/lib/cn";
 import { Loader2 } from "lucide-react";
 
-export interface SpinnerProps extends React.ComponentPropsWithoutRef<"svg"> {
-  size?: "sm" | "md" | "lg";
-}
-
-const sizeMap = {
-  sm: "size-3",
-  md: "size-4",
-  lg: "size-6",
-};
-
-export const Spinner = ({ className, size = "md", ...props }: SpinnerProps) => {
+// Simple loading spinner using lucide-react. Adapted from shadcn/ui (MIT).
+export function Spinner({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) {
   return (
     <Loader2
       role="status"
       aria-label="Loading"
-      className={cn("animate-spin text-current", sizeMap[size], className)}
+      className={cn("size-4 animate-spin", className)}
       {...props}
     />
   );
-};
-
-Spinner.displayName = "Spinner";
+}

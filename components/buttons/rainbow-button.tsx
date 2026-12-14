@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/cn";
+
+// Adapted from Magic UI (https://magicui.design) - MIT License.
+// Requires CSS variables for rainbow colors and animate-rainbow keyframes in Tailwind config or global CSS.
 
 const rainbowButtonVariants = cva(
   cn(

@@ -1,6 +1,6 @@
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
 
-import { cn } from "../../lib/cn"
+import { cn } from "@/lib/cn"
 
 export interface ShimmerButtonProps extends ComponentPropsWithoutRef<"button"> {
   shimmerColor?: string
@@ -52,7 +52,7 @@ export const ShimmerButton = React.forwardRef<
         {/* spark container */}
         <div
           className={cn(
-            "-z-30 blur-[2px]",
+            "-z-30 blur-[2px] motion-reduce:hidden",
             "@container-[size] absolute inset-0 overflow-visible"
           )}
         >
@@ -74,7 +74,6 @@ export const ShimmerButton = React.forwardRef<
             "group-active:shadow-[inset_0_-10px_10px_#ffffff3f]"
           )}
         />
-
         {/* backdrop */}
         <div
           className={cn(
@@ -87,6 +86,3 @@ export const ShimmerButton = React.forwardRef<
 )
 
 ShimmerButton.displayName = "ShimmerButton"
-
-// Note: Requires Tailwind config with shimmer-slide and spin-around keyframes for full animation.
-// Source: Magic UI (MIT License) - https://magicui.design

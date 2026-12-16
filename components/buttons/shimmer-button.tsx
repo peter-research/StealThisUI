@@ -1,5 +1,4 @@
 import React, { type ComponentPropsWithoutRef, type CSSProperties } from "react"
-
 import { cn } from "@/lib/cn"
 
 export interface ShimmerButtonProps extends ComponentPropsWithoutRef<"button"> {
@@ -74,6 +73,7 @@ export const ShimmerButton = React.forwardRef<
             "group-active:shadow-[inset_0_-10px_10px_#ffffff3f]"
           )}
         />
+
         {/* backdrop */}
         <div
           className={cn(

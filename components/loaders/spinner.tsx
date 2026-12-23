@@ -1,16 +1,22 @@
-import { cn } from "@/lib/cn";
+import * as React from "react";
 import { Loader2 } from "lucide-react";
+import { cn } from "../../lib/cn";
 
-export function Spinner({
-  className,
-  ...props
-}: React.ComponentProps<"svg">) {
-  return (
-    <Loader2
-      role="status"
-      aria-label="Loading"
-      className={cn("size-4 animate-spin", className)}
-      {...props}
-    />
-  );
-}
+export interface SpinnerProps extends React.ComponentPropsWithoutRef<"svg"> {}
+
+const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <Loader2
+        ref={ref}
+        role="status"
+        aria-label="Loading"
+        className={cn("size-4 animate-spin", className)}
+        {...props}
+      />
+    );
+  }
+);
+Spinner.displayName = "Spinner";
+
+export { Spinner };

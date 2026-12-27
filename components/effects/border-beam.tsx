@@ -1,22 +1,62 @@
-"use client";
+"use client"
 
-import { motion, type MotionStyle, type Transition } from "framer-motion";
-import { cn } from "@/lib/cn";
+import { motion, type MotionStyle, type Transition } from "motion/react"
+
+import { cn } from "@/lib/cn"
 
 interface BorderBeamProps {
-  size?: number;
-  duration?: number;
-  delay?: number;
-  colorFrom?: string;
-  colorTo?: string;
-  transition?: Transition;
-  className?: string;
-  style?: React.CSSProperties;
-  reverse?: boolean;
-  initialOffset?: number;
-  borderWidth?: number;
+  /**
+   * The size of the border beam.
+   */
+  size?: number
+  /**
+   * The duration of the border beam.
+   */
+  duration?: number
+  /**
+   * The delay of the border beam.
+   */
+  delay?: number
+  /**
+   * The color of the border beam from.
+   */
+  colorFrom?: string
+  /**
+   * The color of the border beam to.
+   */
+  colorTo?: string
+  /**
+   * The motion transition of the border beam.
+   */
+  transition?: Transition
+  /**
+   * The class name of the border beam.
+   */
+  className?: string
+  /**
+   * The style of the border beam.
+   */
+  style?: React.CSSProperties
+  /**
+   * Whether to reverse the animation direction.
+   */
+  reverse?: boolean
+  /**
+   * The initial offset position (0-100).
+   */
+  initialOffset?: number
+  /**
+   * The border width of the beam.
+   */
+  borderWidth?: number
 }
 
+/**
+ * Border Beam
+ *
+ * An animated beam of light which travels along the border of its container.
+ * Source: Magic UI (MIT)
+ */
 export const BorderBeam = ({
   className,
   size = 50,
@@ -41,7 +81,7 @@ export const BorderBeam = ({
     >
       <motion.div
         className={cn(
-          "absolute aspect-square",
+          "absolute aspect-square motion-reduce:hidden",
           "bg-linear-to-l from-(--color-from) via-(--color-to) to-transparent",
           className
         )}
@@ -69,5 +109,5 @@ export const BorderBeam = ({
         }}
       />
     </div>
-  );
-};
+  )
+}
